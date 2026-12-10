@@ -40,7 +40,7 @@ export const StoreContextProvider = (props) => {
         console.log(token,typeof token, token.split('.').length)
        try {
             
-        const response = await axios.post(url+'/api/cart/add',{_id},{headers:{token }})
+        const response = await axios.post(api_url+'/api/cart/add',{_id},{headers:{token }})
         if(response.data.success) {
             toast.success("Add to cart");
 
@@ -60,14 +60,14 @@ export const StoreContextProvider = (props) => {
        setCartData((prev)=> ({...prev, [_id] : (prev[_id] || 0) - 1 } )) 
        
        if(token){
-        await axios.post(url+'/api/cart/remove',{_id},{headers:{token }} )
+        await axios.post(api_url+'/api/cart/remove',{_id},{headers:{token }} )
        }
     }
     
 
     const loadCartData = async ()=>{
         try {
-            const response = await axios.post(url+'/api/cart/get',{}, {headers:{token}});
+            const response = await axios.post(api_url+'/api/cart/get',{}, {headers:{token}});
             if(response.data.success){
                 setCartData(response.data.cartData);
             }else{
