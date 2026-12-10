@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 export const connectDB = async ()=>{
    try {
-     await mongoose.connect('mongodb+srv://sanjanaprajapati:BesAzcrEL6Z3P4tb@cluster0.ax2rozd.mongodb.net/dishly',{
+     await mongoose.connect(process.env.MONGOURL,{
         serverSelectionTimeoutMS: 8000,
      })
      console.log("DB connected");

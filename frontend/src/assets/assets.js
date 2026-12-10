@@ -5,7 +5,7 @@ import footer_logo from "./footer_logo.png";
 import playStore from "./playStore.png";
 import apple from "./apple.png";
 import login_img from "./login_img.png";
-import emptyCart from "./emptyCart.png";
+import emptyCart from "./EmptyCart.png";
 import stripe from './stripe_logo.png'
 import paytm from './paytm.png'
 
