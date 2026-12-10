@@ -109,7 +109,7 @@ export const StoreContextProvider = (props) => {
         addToCart,
         removeFromCart,
         deleteFromCart,
-        url,
+        api_url,
         token,
         setToken
     }
