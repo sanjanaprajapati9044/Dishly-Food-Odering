@@ -1,0 +1,8 @@
+.header-img{
+    height:80vh;
+    width:100%;
+    background-image :url('/hero.png');
+    background-size:cover;
+    background-position: center;
+    background-repeat:no-repeat;
+}
