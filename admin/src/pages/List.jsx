@@ -4,7 +4,7 @@ import axios from 'axios'
 import { toast } from 'react-toastify'
 const List = () => {
   const [foodList, setFoodList] = useState([])
-  const url = 'http://localhost:4000';
+  const api_url = import.meta.env.VITE_API_URL;
 
   const fetchFoodList = async()=>{
     try {

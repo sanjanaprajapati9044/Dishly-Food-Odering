@@ -6,7 +6,7 @@ export const StoreContext  = createContext(null)
 
 export const StoreContextProvider = (props) => {
 
-    const url = import.meta.env.VITE_API_URL
+    const api_url = import.meta.env.VITE_API_URL
 
     const [token, setToken] = useState(localStorage.getItem("token") || '')
     const [cartData, setCartData] = useState({});

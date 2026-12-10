@@ -4,9 +4,9 @@ import axios from 'axios'
 import { useState } from 'react'
 import { useEffect } from 'react'
 const Orders = () => {
-
   const [orderList, setOrderList] = useState([]);
-  const url = 'http://localhost:4000';
+  const api_url = import.meta.env.VITE_API_URL;
+  
   const currency =  "₹";
 
   const fetchOrderList = async () => {
