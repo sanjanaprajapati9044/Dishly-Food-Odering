@@ -29,7 +29,7 @@ const Add = () => {
         formData.append("category",data.category);
         formData.append("image",image)
         try {
-            const response = await axios.post(`${url}/api/food/add`,formData);
+            const response = await axios.post(`${api_url}/api/food/add`,formData);
             if(response.data.success){
             setData({name:'',
                 description:'',
@@ -55,7 +55,7 @@ const Add = () => {
             <div className="w-[100px] h-[100px] text-2xl border flex justify-center items-center cursor-pointer" >
                 {
             
-                    !image  ?  <IoMdCloudUpload /> : <img src={URL.createObjectURL(image)} />
+                    !image  ?  <IoMdCloudUpload /> : <img src={api_url.createObjectapi_url(image)} />
                 }
             </div>
             </label>

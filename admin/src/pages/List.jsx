@@ -8,7 +8,7 @@ const List = () => {
 
   const fetchFoodList = async()=>{
     try {
-      const response = await axios.get(`${url}/api/food/list`);
+      const response = await axios.get(`${api_url}/api/food/list`);
       if(response.data.success){
         setFoodList(response.data.data);
         
@@ -23,7 +23,7 @@ const List = () => {
   const removeFood = async(_id)=>{
     
     try {
-      const response = await axios.post(`${url}/api/food/remove`,{_id});
+      const response = await axios.post(`${api_url}/api/food/remove`,{_id});
       fetchFoodList();
       toast.success("Food removed");
     } catch (error) {

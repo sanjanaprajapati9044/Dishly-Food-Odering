@@ -6,13 +6,13 @@ import { useEffect } from 'react'
 const Orders = () => {
   const [orderList, setOrderList] = useState([]);
   const api_url = import.meta.env.VITE_API_URL;
-  
+
   const currency =  "₹";
 
   const fetchOrderList = async () => {
     
     try {
-      const response = await axios.get(url+'/api/order/orderList')
+      const response = await axios.get(api_url+'/api/order/orderList')
       setOrderList(response.data.data);
     } catch (error) {
       console.log(error.message);
@@ -21,7 +21,7 @@ const Orders = () => {
   
   const statusHandler = async(e,orderId) => {
       try {
-        const response = await axios.post(url+'/api/order/status',{orderId,status:e.target.value});
+        const response = await axios.post(api_url+'/api/order/status',{orderId,status:e.target.value});
         if(response.data.success){
           await fetchOrderList();
         }

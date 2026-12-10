@@ -18,7 +18,7 @@ export const StoreContextProvider = (props) => {
 
     const fetchFood_list = async () =>{
       try {
-        const response = await axios.get(url+'/api/food/list');
+        const response = await axios.get(api_url+'/api/food/list');
         if(response.data.success){
          setFood_list(response.data.data)
        }else{
