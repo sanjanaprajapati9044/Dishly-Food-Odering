@@ -47,7 +47,7 @@ const getUserCart = async (req, res) => {
     res.json({success:true, cartData})
   } catch (error) {
     console.log(error.message)
-    res.json({success:false,message:error.message})
+    res.json({message:error.message,success:false,})
   }
 }
 

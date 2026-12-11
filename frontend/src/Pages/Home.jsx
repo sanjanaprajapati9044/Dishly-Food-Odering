@@ -12,7 +12,6 @@ const Home = () => {
       <div className="overflow-hidden">
         <Header />
         <div className="w-full flex flex-col items-center ">
-         
           <BestOptions/>
           <FoodDisplay />
         </div>

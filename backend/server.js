@@ -8,11 +8,11 @@ import userRouter from './routes/userRoute.js';
 import orderRouter from './routes/orderRoute.js';
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 // dns.setServers(["8.8.8.8"],["0.0.0.0"]);
-import 'dotenv/config'
+import dotenv from 'dotenv'
 
 //app config
 const app = express();
-const port = 4000;
+const PORT = process.env.PORT;
 
 //middleware
 app.use(express.json());
@@ -32,7 +32,7 @@ app.get("/",(req, res)=>{
     res.send("API Working");
 })
 
-app.listen(port,()=>{
-    console.log(`Server started on port ${port}`)
+app.listen(PORT,()=>{
+    console.log(`Server started on port ${PORT}`)
 })
 
