@@ -1,10 +1,12 @@
 import React from 'react'
 import { Routes, Route} from 'react-router-dom'
+import Login from "./pages/Login";
+// import Signup from "./pages/Signup";
 import Add from './pages/Add'
 import List from './pages/List'
 import Orders from './pages/Orders'
 import {ToastContainer} from 'react-toastify'
-import AdminLayout from './components/AdminLayout'
+
 const App = () => {
   return (
     <>
@@ -25,6 +27,8 @@ const App = () => {
       <Route path='/' element={<Add/>} />
       <Route path='/list' element={<List/>} />
       <Route path='/orders' element={<Orders/>} />
+      <Route path="/login" element={<Login />} />
+      
     </Routes>
     </>
   )
