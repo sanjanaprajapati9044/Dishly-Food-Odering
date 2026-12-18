@@ -10,14 +10,13 @@ const FoodItems = ({food}) => {
   const {_id, name, image, description, price, quantity} = food
   const [active, setActive] = useState(0);
   
-  console.log(url+'/images'+image)
   return (
     
     <>
     <div  className="h-[300px] w-60 flex flex-col gap-6 pb-5 mb-6 shadow-sm hover:shadow-blue-500/50  rounded-lg">
         
         <div className=" h-[65%] w-[100%]  rounded-lg overflow-hidden relative" >
-          <img className='h-[100%] w-[100%] object-cover transition-transform duration-300 hover:scale-110 rounded-lg absolute' src={url+'/images/'+image} alt=""  />
+          <img className='h-[100%] w-[100%] object-cover transition-transform duration-300 hover:scale-110 rounded-lg absolute' src={image} alt=""  />
           {!cartData[_id]? 
           <p className='bg-white absolute  text-[15px] absolute z-6 bottom-1 right-2  rounded-full p-1' onClick={()=>addToCart(_id)} ><FaPlus /></p> :
           

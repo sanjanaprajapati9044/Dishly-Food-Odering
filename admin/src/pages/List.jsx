@@ -82,7 +82,7 @@ useEffect(()=>{
               className="w-14 h-14 md:w-16 md:h-16 object-cover rounded-xl border border-gray-100 bg-gray-50"
             /> */}
             <img
-              src={`${api_url}/images/${item.image}`}
+              src={item.image}
               alt={item.name}
               decoding="async"
               className="w-20 h-16 md:w-32 md:h-[85px] object-cover rounded-xl border border-gray-100 bg-gray-50 shadow-sm [image-rendering:-webkit-optimize-contrast] contrast-105 saturate-110"
