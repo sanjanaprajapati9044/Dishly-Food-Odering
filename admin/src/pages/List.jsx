@@ -10,7 +10,7 @@ const List = () => {
     try {
       const response = await axios.get(`${api_url}/api/food/list`);
       if(response.data.success){
-        setFoodList(response.data.data);
+        setFoodList(response.data.data.reverse());
         console.log(response.data.data)
       }else{
         toast.error(response.data.message);
