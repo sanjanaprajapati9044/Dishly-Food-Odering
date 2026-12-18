@@ -9,7 +9,7 @@ import orderRouter from './routes/orderRoute.js';
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 // dns.setServers(["8.8.8.8"],["0.0.0.0"]);
 import dotenv from 'dotenv'
-
+dotenv.config()
 //app config
 const app = express();
 const PORT = process.env.PORT;

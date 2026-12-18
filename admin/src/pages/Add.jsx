@@ -4,7 +4,9 @@ import { IoMdCloudUpload } from "react-icons/io";
 import axios from 'axios'
 import { toast } from 'react-toastify';
 const Add = () => {
+
     const api_url = import.meta.env.VITE_API_URL;
+    console.log(api_url)
     const [image, setImage] = useState(false);
     const [data, setData] = useState({
         name:'',
@@ -31,26 +33,23 @@ const Add = () => {
         try {
             const response = await axios.post(`${api_url}/api/food/add`,formData);
             if(response.data.success){
-            setData({name:'',
-                description:'',
-                category:'',
-                price:'',});
-            
-            setImage(false);
-            toast.success(response.data.message)
+                setData({name:'',
+                    description:'',
+                    category:'',
+                    price:'',
+                });
+                setImage(false);
+                toast.success(response.data.message)
             }else{
-            toast.error(response.data.message);
+                toast.error(response.data.message);
             }
         } catch (error) {
-            
+          console.log(error)  
         }
     }
    
   return (
    
-//    className="w-full min-h-full flex justify-center items-start"
-//className="w-full max-w-3xl bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden text-gray-700"
-//className="p-5 sm:px-7 sm:py-5 flex flex-col gap-4"
 <AdminLayout>
   <div className="w-full min-h-full">
 
@@ -93,7 +92,7 @@ const Add = () => {
                 !image ?
                   <IoMdCloudUpload /> :
                   <img
-                    src={api_url.createObjectapi_url(image)}
+                    src={URL.createObjectURL(image)}
                     alt="preview"
                     className="w-full h-full object-cover"
                   />

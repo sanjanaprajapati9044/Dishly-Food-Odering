@@ -1,17 +1,30 @@
 import foodModel from "../models/foodModel.js";
+import cloudinary from '../middleware/cloudinary.js'
 import fs from 'fs'
+
 
 //add food Item
 const addFood = async (req, res)=>{
  
-    let image_filename = `${req.file.filename}`;
-
+    const image = req.file.path
+    console.log(image)
+    
+    if(!image){
+       return res.statust(400).json({succes:false,message:"image required"}) 
+    }
+    
+    const result = await cloudinary.uploader.upload(image,{
+        folder:'food'
+    });
+    
+    console.log(result)
     const food = new foodModel({
         name:req.body.name,
         description:req.body.description,
         price:req.body.price,
         category:req.body.category,
-        image:image_filename
+        image:result.secure_url,
+        public_id:result.public_id
     })
 
     try {
